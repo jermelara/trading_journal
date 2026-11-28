@@ -9,7 +9,7 @@ h1{font-size:22px;margin:0}h2{font-size:16px;margin:0 0 8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .side{position:sticky;top:0;height:100vh;border-right:1px solid var(--ln);background:#0b101b;display:flex;flex-direction:column;align-items:center;padding:18px 8px;gap:22px}
-.logo{display:grid;justify-items:center;gap:6px;font-size:12px}
+.logo{display:grid;justify-items:center;gap:6px;font-size:12px;text-align:center}
 .mark{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#3b4f9e);color:#071022;font-weight:800;font-size:18px}
 nav{display:flex;flex-direction:column;gap:4px;width:100%}
 nav button{display:grid;justify-items:center;gap:2px;width:100%;padding:10px 2px;font:inherit;font-size:11px;color:var(--mu);background:none;border:0;border-radius:10px;cursor:pointer}
