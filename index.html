@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pnll y – trading journal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="side">
+  <div class="logo"><span class="mark" aria-hidden="true">p</span><b>pnll y</b></div>
+  <nav id="nav" aria-label="Main">
+    <button data-view="calendar"><span aria-hidden="true">▦</span>Calendar</button>
+    <button data-view="trades"><span aria-hidden="true">≡</span>Trades</button>
+    <button data-view="journal"><span aria-hidden="true">✎</span>Journal</button>
+    <button data-view="reports"><span aria-hidden="true">◔</span>Reports</button>
+    <button data-view="settings"><span aria-hidden="true">⚙</span>Settings</button>
+  </nav>
+</aside>
+
+<main id="main" tabindex="-1">
+  <section id="v-calendar" class="view" hidden>
+    <header class="bar">
+      <h1 class="ml"></h1>
+      <div class="ctl">
+        <button class="btn" data-act="prev" aria-label="Previous month">‹</button>
+        <button class="btn" data-act="today">Today</button>
+        <button class="btn" data-act="next" aria-label="Next month">›</button>
+        <button class="btn pri" data-act="add">+ Add trade</button>
+      </div>
+    </header>
+    <div class="kpis" id="kpis"></div>
+    <div class="cal" id="cal"></div>
+    <section class="panel" id="day" aria-live="polite"></section>
+  </section>
+
+  <section id="v-trades" class="view" hidden>
+    <header class="bar"><h1>Trades</h1><button class="btn pri" data-act="add">+ Add trade</button></header>
+    <div class="filters">
+      <label>Search<input id="q" type="search" placeholder="Symbol, setup or notes"></label>
+      <label>Outcome<select id="fo"><option value="">All outcomes</option><option>TP</option><option>SL</option><option>BE</option><option>Other</option></select></label>
+      <label>Sort by<select id="fs"><option value="dd">Date, newest first</option><option value="da">Date, oldest first</option><option value="pd">P&amp;L, highest first</option><option value="pa">P&amp;L, lowest first</option><option value="sy">Symbol A–Z</option></select></label>
+    </div>
+    <p class="mu" id="tcount"></p>
+    <div id="tlist"></div>
+  </section>
+
+  <section id="v-journal" class="view" hidden>
+    <header class="bar">
+      <h1 class="ml"></h1>
+      <div class="ctl">
+        <button class="btn" data-act="prev" aria-label="Previous month">‹</button>
+        <button class="btn" data-act="today">Today</button>
+        <button class="btn" data-act="next" aria-label="Next month">›</button>
+      </div>
+    </header>
+    <div class="panel">
+      <label>Monthly reflection
+        <textarea id="jt" rows="14" placeholder="What went well? What would you change? Which of your own rules did you keep or break?"></textarea>
+      </label>
+      <p class="mu" id="jst">Notes save automatically in this browser.</p>
+    </div>
+  </section>
+
+  <section id="v-reports" class="view" hidden>
+    <header class="bar"><h1>Reports</h1></header>
+    <div class="kpis" id="rk"></div>
+    <div class="panel" id="rs"></div>
+  </section>
+
+  <section id="v-settings" class="view" hidden>
+    <header class="bar"><h1>Settings</h1></header>
+    <div class="panel">
+      <h2>Currency symbol</h2>
+      <div class="row">
+        <label>Symbol<input id="cur" maxlength="4"></label>
+        <button class="btn pri" id="savecur">Save symbol</button>
+      </div>
+      <p class="mu">Display only. Amounts are never converted.</p>
+    </div>
+    <div class="panel">
+      <h2>Backup</h2>
+      <p class="mu">Your journal lives only in this browser’s LocalStorage. Clearing site data, using private windows or switching browsers can erase it. Export a backup regularly.</p>
+      <div class="row">
+        <button class="btn" id="exp">Export JSON backup</button>
+        <button class="btn" id="impb">Import JSON backup</button>
+        <input id="imp" type="file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Clear data</h2>
+      <p class="mu">Permanently deletes every trade and journal note from this browser.</p>
+      <button class="btn dng" id="clr">Clear all data</button>
+    </div>
+  </section>
+
+  <footer class="disc">pnll y is a personal journaling tool. It records what you enter, gives no signals or advice, and says nothing about future results.</footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="tf" novalidate>
+    <h2 id="dt">Add trade</h2>
+    <div class="grid2">
+      <label>Date *<input type="date" id="f-date" required></label>
+      <label>Symbol / market *<input id="f-symbol" maxlength="20" placeholder="e.g. EUR/USD" required></label>
+      <label>Direction<select id="f-dir"><option>Long</option><option>Short</option></select></label>
+      <label>Outcome<select id="f-out"><option>TP</option><option>SL</option><option>BE</option><option>Other</option></select></label>
+      <label>Profit / loss *<input id="f-pnl" type="number" step="any" placeholder="Negative for a loss" required></label>
+      <label>Setup (optional)<input id="f-setup" maxlength="60"></label>
+      <label>Entry price<input id="f-entry" type="number" step="any"></label>
+      <label>Exit price<input id="f-exit" type="number" step="any"></label>
+    </div>
+    <label>Notes<textarea id="f-notes" rows="3"></textarea></label>
+    <p class="err" id="ferr" role="alert"></p>
+    <div class="row end">
+      <button type="button" class="btn" id="fc">Cancel</button>
+      <button class="btn pri">Save trade</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
